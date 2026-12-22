@@ -4,6 +4,7 @@ import com.ijsolutions.Customer_Service.model.CustomerRequest
 import com.ijsolutions.Customer_Service.model.CustomerResponse
 import com.ijsolutions.Customer_Service.service.CustomerService
 import groovy.util.logging.Slf4j
+import jakarta.validation.Valid
 import org.slf4j.MDC
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.core.env.Environment
@@ -29,7 +30,7 @@ class CustomerController {
     @Autowired
     Environment environment
     @PostMapping
-    ResponseEntity<CustomerResponse> createCustomer(@RequestBody CustomerRequest request) {
+    ResponseEntity<CustomerResponse> createCustomer(@RequestBody @Valid CustomerRequest request) {
         def response = customerService.createCustomer(request)
         new ResponseEntity<>(response, HttpStatus.CREATED)
     }
