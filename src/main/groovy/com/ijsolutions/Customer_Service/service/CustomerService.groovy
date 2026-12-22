@@ -48,14 +48,14 @@ class CustomerService {
 
     private Customer convertToDomain(CustomerRequest customerRequest){
         Customer customer =  new Customer()
-        BeanUtils.copyProperties(customerRequest, customer)
+        BeanUtils.copyProperties(customerRequest, customer, 'metaClass')
         return customer
 
     }
 
     private CustomerResponse convertToModel(Customer customer){
         CustomerResponse customerResponse = new CustomerResponse()
-        BeanUtils.copyProperties(customer, customerResponse)
+        BeanUtils.copyProperties(customer, customerResponse, 'metaClass')
         return customerResponse
     }
 }
